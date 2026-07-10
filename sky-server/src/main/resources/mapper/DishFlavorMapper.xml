@@ -12,4 +12,10 @@
 
 
     </insert>
+    <delete id="deleteByDishIds">
+        delete from sky_take_out.dish_flavor where dish_id in
+        <foreach collection="dishIds" separator="," open="(" close=")" item="dishId">
+            #{dishId}
+        </foreach>
+    </delete>
 </mapper>
