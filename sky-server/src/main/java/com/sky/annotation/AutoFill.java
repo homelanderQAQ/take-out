@@ -16,7 +16,7 @@ import java.lang.annotation.Target;
  * @Create 2026/7/9 14:01
  * @Version 1.0
  */
-@Target(ElementType.METHOD) //表示主角只能加在方法上面
+@Target(ElementType.METHOD) //表示只能加在方法上面
 @Retention(RetentionPolicy.RUNTIME)
 public @interface AutoFill {
     // 数据库操作类型：UPDATE INSERT
