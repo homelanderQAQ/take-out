@@ -7,8 +7,10 @@ import com.sky.result.Result;
 import com.sky.service.SetmealService;
 import com.sky.vo.SetmealVO;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -36,6 +38,7 @@ public class SetmealController {
      * @return
      */
     @PostMapping
+    @CacheEvict(cacheNames = "setmealCache",key = "#SetmealDTO.categoryId")
     public Result save(@RequestBody SetmealDTO setMealDto){
         log.info("新增套餐:{}",setMealDto);
         setmealService.saveWithDish(setMealDto);
@@ -60,6 +63,7 @@ public class SetmealController {
      * @return
      */
     @DeleteMapping
+    @CacheEvict(cacheNames = "setmealCache",allEntries = true)
     public Result deltet(@RequestParam List<Long> ids){
         log.info("删除菜品的ids：{}",ids);
         setmealService.deleteBatch(ids);
@@ -71,6 +75,9 @@ public class SetmealController {
      * @param setMealDto
      * @return
      */
+    @PutMapping
+    @ApiOperation("修改套餐")
+    @CacheEvict(cacheNames = "setmealCache",allEntries = true)
     public Result update (@RequestBody SetmealDTO setMealDto){
         log.info("修改的套餐:{}",setMealDto);
         setmealService.updateWithDish(setMealDto);
@@ -85,6 +92,7 @@ public class SetmealController {
     }
 
     @PostMapping("/status/{status}")
+    @CacheEvict(cacheNames = "setmealCache",allEntries = true)
     public Result startOrStop(@PathVariable Integer status,Long id){
         log.info("起售或停售菜品：{},{}",status,id);
         setmealService.startOrStop(status,id);
